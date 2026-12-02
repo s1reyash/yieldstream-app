@@ -29,6 +29,33 @@ auto-deployed on push to `main`. The dashboard consumes
 [`@stellar/stellar-sdk`](https://github.com/stellar/js-stellar-sdk) to call
 the deployed `YieldStreamVesting` contract on Stellar Testnet.
 
+### Vesting dashboard (Testnet)
+
+At `/dashboard` you can:
+
+- Connect a wallet (Freighter extension, or a dev secret key for smoke tests)
+- Create cliff + linear vesting schedules (`create_vesting`, signed by creator)
+- Inspect vested vs. claimable vs. clawbackable amounts with progress bars
+- Claim as the beneficiary (`claim`, signed by beneficiary)
+- Claw back unvested tokens as the creator (`clawback`, signed by creator)
+- Filter schedules by creator, beneficiary, or ID
+
+See [`docs/APP_SDK.md`](docs/APP_SDK.md) for SDK usage examples and
+[`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) for the end-to-end demo checklist.
+
+## Deployment
+
+1. Deploy `YieldStreamVesting` to Stellar Testnet from
+   `yieldstream-contract` (`stellar contract build` → `stellar contract deploy`).
+2. Copy the new contract ID (`C…`) and Wasm hash.
+3. Set `NEXT_PUBLIC_VESTING_CONTRACT_ID` (and confirm
+   `NEXT_PUBLIC_DISTRIBUTOR_CONTRACT_ID`) in `.env.local` for local dev and in
+   Vercel → Project Settings → Environment Variables for production.
+4. Trigger a fresh Vercel production deployment so no placeholder or localhost
+   values leak into production.
+
+Never commit `.env*` files.
+
 ## Development
 
 ```bash
@@ -70,6 +97,8 @@ through the vendored test vectors in the SDK repo.
   Source lives in this repo under [`app/docs/`](app/docs).
 - [App SDK integration](docs/APP_SDK.md) — environment variables, SDK usage
   examples, and live Testnet verification notes for the vesting dashboard.
+- [Demo script](docs/DEMO_SCRIPT.md) — end-to-end demo checklist for the
+  wallet → create → claim / clawback → explorer verification flow.
 - [Contributing guide](CONTRIBUTING.md)
 - [Code of conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md)

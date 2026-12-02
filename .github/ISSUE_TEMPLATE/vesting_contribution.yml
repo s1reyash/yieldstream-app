@@ -1,0 +1,63 @@
+name: Vesting contribution task
+description: Pick up a scoped vesting-contract, SDK, or app task for the contributor backlog
+labels: ["contributor", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before starting, comment on this issue to claim it. Work must be tested on
+        Stellar Testnet and include a PR against `main` in the relevant repo.
+  - type: dropdown
+    id: repo
+    attributes:
+      label: Repository
+      description: Which repo does this task belong to?
+      options:
+        - yieldstream-contract
+        - yieldstream-sdk
+        - yieldstream-app
+      default: "yieldstream-app"
+    validations:
+      required: true
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Complexity / points
+      description: Trivial = 100 pts, Medium = 150 pts, High = 200 pts
+      options:
+        - "Trivial (100 pts)"
+        - "Medium (150 pts)"
+        - "High (200 pts)"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One-sentence description of what to build.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Why does this need to exist? Who benefits?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkboxes a reviewer can verify. Use `- [ ]` syntax.
+      value: |
+        - [ ] Code compiles / typechecks (`npm run typecheck` or `cargo build`)
+        - [ ] Tested on Stellar Testnet with a real transaction
+        - [ ] PR opened against `main` with a clear description
+        - [ ] Docs or README updated if user-facing behavior changes
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / links
+      description: Related contracts, entrypoints, or existing issues.
